@@ -1,0 +1,36 @@
+{
+  "name": "@prediction-com/mcp",
+  "version": "0.1.0",
+  "description": "Connect your MCP clients to the hosted Prediction.com server",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "prediction-mcp": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "wizard.js",
+    "config.js",
+    "profiles.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PredictionHunt/prediction-com-plugin.git",
+    "directory": "installer"
+  },
+  "homepage": "https://prediction.com/api/docs/mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/installer.test.js",
+    "test:packed": "node test/packed.js"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1",
+    "smol-toml": "1.9.1"
+  }
+}
