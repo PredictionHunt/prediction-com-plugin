@@ -1,0 +1,21 @@
+{
+  "name": "prediction-com",
+  "owner": {
+    "name": "Prediction.com",
+    "email": "support@prediction.com",
+    "url": "https://prediction.com"
+  },
+  "metadata": {
+    "description": "Prediction market research from Prediction.com: find markets on a topic, compare prices for the same question across venues, and review price history.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "prediction-com",
+      "source": "./prediction-com",
+      "description": "Research prediction markets: find markets on a topic, compare prices for the same question across venues, and review price history. Read-only.",
+      "category": "research",
+      "homepage": "https://prediction.com/api/docs/mcp"
+    }
+  ]
+}

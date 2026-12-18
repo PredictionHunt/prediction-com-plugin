@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "prediction": {
+      "type": "http",
+      "url": "https://mcp.prediction.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://prediction.com/api/mcp/oauth/authorize",
+            "tokenUrl": "https://prediction.com/api/mcp/oauth/token",
+            "registrationUrl": "https://prediction.com/api/mcp/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

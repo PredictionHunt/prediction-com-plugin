@@ -1,0 +1,20 @@
+{
+  "name": "prediction-com",
+  "interface": {
+    "displayName": "Prediction.com"
+  },
+  "plugins": [
+    {
+      "name": "prediction-com",
+      "source": {
+        "source": "local",
+        "path": "./codex/prediction-com"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    }
+  ]
+}

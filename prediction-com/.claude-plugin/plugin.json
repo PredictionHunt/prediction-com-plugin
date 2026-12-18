@@ -1,0 +1,19 @@
+{
+  "name": "prediction-com",
+  "displayName": "Prediction.com",
+  "version": "1.0.0",
+  "description": "Research prediction markets: find markets on a topic, compare prices for the same question across venues, and review price history. Read-only.",
+  "author": {
+    "name": "Prediction.com",
+    "email": "support@prediction.com",
+    "url": "https://prediction.com"
+  },
+  "homepage": "https://prediction.com",
+  "license": "MIT",
+  "keywords": ["prediction-markets", "research", "forecasting", "market-data", "price-history"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://prediction.com/api/docs/mcp",
+  "supportUrl": "https://prediction.com/contact",
+  "privacyPolicyUrl": "https://prediction.com/privacy",
+  "termsOfServiceUrl": "https://prediction.com/terms"
+}

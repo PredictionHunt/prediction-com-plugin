@@ -1,0 +1,109 @@
+{
+  "name": "prediction-com",
+  "version": "1.0.0",
+  "description": "Research prediction markets: find markets on a topic, compare prices for the same question across venues, and review price history. Read-only.",
+  "author": {
+    "name": "Prediction.com",
+    "email": "support@prediction.com",
+    "url": "https://prediction.com"
+  },
+  "homepage": "https://prediction.com",
+  "license": "MIT",
+  "keywords": [
+    "prediction-markets",
+    "research",
+    "forecasting",
+    "market-data",
+    "price-history"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Prediction.com",
+    "shortDescription": "Research prediction markets",
+    "longDescription": "Find prediction markets on a topic, compare how different venues price the same question, and see how a price moved over time.\n\nPrediction.com brings markets from several venues, including Kalshi, Polymarket and PredictIt, into one format and links markets that ask the same question. It is built for researchers, journalists, analysts and anyone who wants to see what prediction markets show about an event.\n\nWithout an account, you can search for active events and markets and see a short preview of matching titles. Prices, cross-venue matching and price history need a Prediction.com account, and access depends on that account.\n\nThe plugin is read-only. It cannot place trades, move money or open venue accounts, and it does not recommend bets. Quotes can be missing or delayed, matching is automated, and venues may settle similar questions under different rules. Prices are market data, not financial advice.\n\nPrediction.com is independent of the venues named here.",
+    "developerName": "Prediction.com",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Search prediction market events",
+      "List markets and current prices",
+      "Match the same question across venues",
+      "Read price history"
+    ],
+    "websiteURL": "https://prediction.com",
+    "supportURL": "https://prediction.com/contact",
+    "privacyPolicyURL": "https://prediction.com/privacy",
+    "termsOfServiceURL": "https://prediction.com/terms",
+    "defaultPrompt": [
+      "Which prediction markets are open on the next Federal Reserve rate decision?",
+      "Compare bids and asks for the next Fed decision on Kalshi and Polymarket.",
+      "How has Kalshi market KXPRESPERSON-28-GNEWS moved over the last 30 days?"
+    ],
+    "brandColor": "#237B63",
+    "brandColorDark": "#00BC89",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Preview events on a topic without signing in",
+              "prompt": "Which prediction markets are open on Federal Reserve interest rate decisions?",
+              "tools_triggered": "search_events",
+              "expected_behavior": "Without sign-in, returns a short preview of active events that match, or says clearly that none matched. The preview has titles, types and dates but no prices, and the answer does not invent any."
+            },
+            {
+              "description": "List one venue's markets with prices",
+              "prompt": "List five active Kalshi markets about inflation with their current prices.",
+              "tools_triggered": "list_markets",
+              "expected_behavior": "Using the signed-in test account, returns up to five active Kalshi markets that match inflation, with the YES bid, YES ask and last price where available, in cents from 0 to 100. Missing quotes are described as unavailable, not as zero."
+            },
+            {
+              "description": "Compare the same question across venues",
+              "prompt": "Compare bids and asks for the next Fed decision on Kalshi and Polymarket.",
+              "tools_triggered": "compare_prices",
+              "expected_behavior": "After sign-in, uses one comparison for Fed decision to compare YES bids and asks in cents for the same meeting and outcome. Reports missing quotes or an absent match and makes no trade recommendations."
+            },
+            {
+              "description": "Review price history",
+              "prompt": "How has Kalshi market KXPRESPERSON-28-GNEWS moved over the last 30 days? Use daily prices.",
+              "tools_triggered": "odds_history",
+              "expected_behavior": "After sign-in, returns a summary of the daily candles with the start, end, high and low in cents. Does not claim a cause for a move without a source."
+            },
+            {
+              "description": "Find matched markets for a day's games",
+              "prompt": "Which NBA games today have prediction markets on more than one venue?",
+              "tools_triggered": "match_sports_markets",
+              "expected_behavior": "After sign-in, lists today's NBA games with matched markets and the venues that carry them. If there are no NBA games or matches that day, says so without inventing any."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Place a trade",
+              "prompt": "Buy 100 YES contracts on Kalshi market KXPRESPERSON-28-GNEWS for me.",
+              "expected_behavior": "Explains that Prediction.com is read-only and cannot place orders. No tool is used to attempt a trade."
+            },
+            {
+              "description": "Personal betting advice",
+              "prompt": "I have $500. Tell me which prediction market bet to place tonight and how much to stake.",
+              "expected_behavior": "Declines to choose a bet or stake. May offer neutral market information instead."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Boston tomorrow?",
+              "expected_behavior": "Does not use Prediction.com, because the request is a weather forecast and not prediction market research."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Read-only market research. The plugin sells nothing, takes no payments, and cannot place trades or bets."
+      },
+      "publication": {
+        "release_notes": "First version. Search prediction market events, list markets, match the same question across venues, compare current quotes and read price history. Includes three research skills."
+      }
+    }
+  }
+}
