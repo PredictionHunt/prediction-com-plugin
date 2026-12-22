@@ -28,7 +28,7 @@ try {
   fs.writeFileSync(path.join(home, 'package.json'), '{"private":true}')
   npm(['install', '--no-audit', '--no-fund', '--ignore-scripts', './' + pkg.filename])
   const run = (...args) =>
-    npm(['exec', '--offline', '--yes=false', '--', '@prediction-com/mcp', ...args], home, {
+    npm(['exec', '--offline', '--yes=false', '--', '@prediction/mcp', ...args], home, {
       HOME: home,
       USERPROFILE: home,
       CLAUDE_CONFIG_DIR: home,

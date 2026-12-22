@@ -63,7 +63,7 @@ More examples, grouped by task, are on the [use cases page](https://prediction.c
 | `compare-market-prices` | Finds the same question on other venues and compares current quotes |
 | `review-price-history` | Summarizes a market's price movement over a period |
 
-The server itself offers 31 read-only tools. The full list is in the [MCP docs](https://prediction.com/api/docs/mcp).
+The server itself offers 32 read-only tools. In assistants that support MCP Apps, many answers also come with a visual card, such as prices side by side or a price chart. The full list is in the [MCP docs](https://prediction.com/api/docs/mcp).
 
 ## Sign-in and access
 
@@ -85,6 +85,7 @@ The plugin is read-only. It cannot place trades, move money, open venue accounts
 | --- | --- |
 | `prediction-com/` | The plugin for Claude and Claude Code |
 | `codex/prediction-com/` | The plugin for Codex |
+| `installer/` | A setup command that adds the server to Claude Code, Codex, Cursor and VS Code (not on npm yet) |
 | `.claude-plugin/marketplace.json` | Lets Claude Code install the plugin from this repository |
 | `.agents/plugins/marketplace.json` | Lets Codex install the plugin from this repository |
 

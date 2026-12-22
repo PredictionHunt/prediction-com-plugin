@@ -4,6 +4,15 @@ Research prediction markets in Claude. Find the markets on a topic, compare how 
 
 Prediction.com brings markets from several venues, including Kalshi, Polymarket and PredictIt, into one format, and links markets that ask the same question. This plugin gives Claude that data and three skills for reading it carefully.
 
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add PredictionHunt/prediction-com-plugin
+/plugin install prediction-com@prediction-com
+```
+
 ## Try it
 
 - "Which prediction markets are open on the next Federal Reserve rate decision?"

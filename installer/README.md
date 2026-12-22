@@ -10,10 +10,10 @@ plugin with research skills, use its connection instead of adding a second one.
 Requires Node.js 22 or newer and npm. Inspect the plan first.
 
 ```sh
-npx @prediction-com/mcp add --dry-run
-npx @prediction-com/mcp add
-npx @prediction-com/mcp status
-npx @prediction-com/mcp remove
+npx @prediction/mcp add --dry-run
+npx @prediction/mcp add
+npx @prediction/mcp status
+npx @prediction/mcp remove
 ```
 
 Enter one or more client IDs separated by commas. Review the displayed paths

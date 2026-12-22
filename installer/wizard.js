@@ -3,7 +3,7 @@ import os from 'node:os'
 import { url } from './config.js'
 
 const usage = `Prediction.com MCP • ${url}
-  npx @prediction-com/mcp add|status|remove [options]
+  npx @prediction/mcp add|status|remove [options]
   --client claude,codex,cursor,vscode   Choose one or more clients
   --dry-run                            Preview without writing or signing in
   --yes                                Apply explicit selections without prompts
@@ -97,7 +97,7 @@ export async function run(argv, { all, ask, print, spawn, interactive }) {
     } catch (e) {
       if (action === 'add' && applied.length) {
         print(
-          'To undo the completed registrations, run npx @prediction-com/mcp remove --client ' +
+          'To undo the completed registrations, run npx @prediction/mcp remove --client ' +
             applied.join(','),
         )
       }
@@ -129,7 +129,7 @@ export async function run(argv, { all, ask, print, spawn, interactive }) {
   )
   if (applied.length)
     print(
-      'To undo these registrations, run npx @prediction-com/mcp remove --client ' + applied.join(','),
+      'To undo these registrations, run npx @prediction/mcp remove --client ' + applied.join(','),
     )
   return failed ? 1 : 0
 }
